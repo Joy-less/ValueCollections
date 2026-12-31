@@ -161,9 +161,7 @@ public ref partial struct ValueStack<T> : IDisposable, IEnumerable<T>, IReadOnly
         }
 
         Buffer = rentedBuffer;
-        if (allowExtra) {
-            RentedBuffer = rentedBuffer;
-        }
+        RentedBuffer = allowExtra ? rentedBuffer : null;
     }
 
     /// <summary>
@@ -318,7 +316,7 @@ public ref partial struct ValueStack<T> : IDisposable, IEnumerable<T>, IReadOnly
     }
 
     /// <summary>
-    /// Ensures the stack's capacity is equal to its count, renting a smaller buffer if not.<br/>
+    /// Ensures the stack's capacity is equal to its count, allocating a smaller buffer if not.<br/>
     /// This is useful for reducing memory overhead when it is known that no more elements will be added to the stack.
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

@@ -195,13 +195,9 @@ public ref partial struct ValueDictionary<TKey, TValue> : IDisposable, IDictiona
         }
 
         Buffer = rentedBuffer;
-        if (allowExtra) {
-            RentedBuffer = rentedBuffer;
-        }
+        RentedBuffer = allowExtra ? rentedBuffer : null;
         HashCodes = rentedHashCodes;
-        if (allowExtra) {
-            RentedHashCodes = rentedHashCodes;
-        }
+        RentedHashCodes = allowExtra ? rentedHashCodes : null;
     }
 
     /// <inheritdoc/>
@@ -362,7 +358,7 @@ public ref partial struct ValueDictionary<TKey, TValue> : IDisposable, IDictiona
     }
 
     /// <summary>
-    /// Ensures the dictionary's capacity is equal to its count, renting a smaller buffer if not.<br/>
+    /// Ensures the dictionary's capacity is equal to its count, allocating smaller buffers if not.<br/>
     /// This is useful for reducing memory overhead when it is known that no more entries will be added to the dictionary.
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

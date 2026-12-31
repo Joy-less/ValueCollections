@@ -184,13 +184,9 @@ public ref partial struct ValueHashSet<T> : IDisposable, ISet<T>, IReadOnlySet<T
         }
 
         Buffer = rentedBuffer;
-        if (allowExtra) {
-            RentedBuffer = rentedBuffer;
-        }
+        RentedBuffer = allowExtra ? rentedBuffer : null;
         HashCodes = rentedHashCodes;
-        if (allowExtra) {
-            RentedHashCodes = rentedHashCodes;
-        }
+        RentedHashCodes = allowExtra ? rentedHashCodes : null;
     }
 
     /// <inheritdoc/>
@@ -291,7 +287,7 @@ public ref partial struct ValueHashSet<T> : IDisposable, ISet<T>, IReadOnlySet<T
     }
 
     /// <summary>
-    /// Ensures the hash set's capacity is equal to its count, renting a smaller buffer if not.<br/>
+    /// Reduces the hash set's capacity to <see cref="Count"/>, allocating new arrays for elements and hash codes if needed.<br/>
     /// This is useful for reducing memory overhead when it is known that no more elements will be added to the hash set.
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]

@@ -14,13 +14,13 @@
     </PropertyGroup>
 
     <PropertyGroup>
-        <IsAotCompatible>True</IsAotCompatible>
-        <IsTrimmable>True</IsTrimmable>
+        <IsAotCompatible>true</IsAotCompatible>
+        <IsTrimmable>true</IsTrimmable>
     </PropertyGroup>
 
     <PropertyGroup>
-        <GenerateDocumentationFile>True</GenerateDocumentationFile>
-        <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
         <Title>ValueCollections.FixedSize</Title>
         <Authors>Joyless</Authors>
         <Description>A set of collections implemented as structs with inline arrays to minimize heap allocations.</Description>
@@ -29,7 +29,7 @@
         <RepositoryUrl>https://github.com/Joy-less/ValueCollections</RepositoryUrl>
         <PackageTags>collection;list;value list;inline array;fixed size</PackageTags>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
-        <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
+        <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
     </PropertyGroup>
 
     <ItemGroup>
